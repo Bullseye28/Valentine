@@ -1,0 +1,154 @@
+├── index.html
+├── style.css
+├── script.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="hearts"></div>
+
+  <h1>Heyy beautiful 💕<br>How are you doing???</h1>
+
+  <input type="text" placeholder="Type something sweet here..." id="userText">
+
+  <div class="arrow" onclick="goNext()">⬇️💘</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Will you be my Valentine? 💌</h1>
+
+  <div class="choices">
+    <button id="yesBtn" onclick="sayYes()">❤️ YES</button>
+    <button id="noBtn" onmouseover="moveNo()">💔 NO</button>
+  </div>
+
+  <div id="bears">
+    <div class="bear white">🐻‍❄️ Bubu</div>
+    <div class="bear brown">🐻 Dudu</div>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff6f8;
+  overflow: hidden;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  padding-top: 80px;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+input {
+  padding: 12px;
+  width: 260px;
+  border-radius: 20px;
+  border: none;
+  margin-top: 20px;
+}
+
+.arrow {
+  font-size: 40px;
+  margin-top: 40px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(10px); }
+}
+
+/* Hearts */
+.hearts span {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Page 2 */
+.choices button {
+  font-size: 22px;
+  padding: 15px 30px;
+  border-radius: 40px;
+  border: none;
+  margin: 20px;
+  cursor: pointer;
+}
+
+#bears {
+  display: none;
+  margin-top: 40px;
+}
+
+.bear {
+  font-size: 40px;
+  animation: dance 0.6s infinite alternate;
+}
+
+.white { color: #fff; }
+.brown { color: #c68642; }
+
+@keyframes dance {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+// HEART GENERATOR
+const heartContainer = document.querySelector(".hearts");
+
+for (let i = 0; i < 40; i++) {
+  const heart = document.createElement("span");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+  heartContainer.appendChild(heart);
+}
+
+// PAGE TRANSITION
+function goNext() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+// NO BUTTON RUNS AWAY
+function moveNo() {
+  const no = document.getElementById("noBtn");
+  no.style.position = "absolute";
+  no.style.left = Math.random() * 80 + "%";
+  no.style.top = Math.random() * 80 + "%";
+}
+
+// YES CLICK
+function sayYes() {
+  document.getElementById("bears").style.display = "block";
+  document.getElementById("music").play();
+}
